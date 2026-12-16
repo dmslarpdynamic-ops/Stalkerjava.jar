@@ -2,9 +2,9 @@ name: Build Stalker Reimagined Remake
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [main, master]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -30,11 +30,13 @@ jobs:
           gradle-version: '8.8'
 
       - name: Build Forge mod
+        working-directory: stalker
         run: gradle --no-daemon build
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: stalker-reimagined-remake
-          path: build/libs/*.jar
+          path: stalker/build/libs/*.jar
           if-no-files-found: error
+          
