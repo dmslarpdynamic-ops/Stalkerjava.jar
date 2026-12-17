@@ -24,6 +24,7 @@ jobs:
 
       - name: Build mod
         run: |
+          for z in $(find . -maxdepth 2 -name "*.zip" -not -path "./.git/*"); do unzip -oq "$z" -d unzipped_project; done
           BUILD_FILE=$(find . -name build.gradle -not -path "*/node_modules/*" | head -n 1)
           if [ -z "$BUILD_FILE" ]; then
             echo "No build.gradle found. Files in repo:"; find . -maxdepth 3 -not -path "./.git/*" | head -50
