@@ -23,10 +23,18 @@ jobs:
           gradle-version: 8.1.1
 
       - name: Build mod
-        run: gradle build --no-daemon
+        run: |
+          BUILD_FILE=$(find . -name build.gradle -not -path "*/node_modules/*" | head -n 1)
+          if [ -z "$BUILD_FILE" ]; then
+            echo "No build.gradle found. Files in repo:"; find . -maxdepth 3 -not -path "./.git/*" | head -50
+            exit 1
+          fi
+          cd "$(dirname "$BUILD_FILE")"
+          echo "Building in $(pwd)"
+          gradle build --no-daemon
 
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
           name: stalker_reimagined_remake
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
